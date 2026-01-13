@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Computer Lab Inventory</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <style>
+      body.dashboard-bg {
+        background-image: url("https://thumbs.dreamstime.com/b/hand-pointing-digital-business-interface-abstract-city-background-future-hud-concept-double-exposure-future-hud-106956793.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        position: relative;
+      }
+      .bg-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(98, 233, 233, 0.38);
+        z-index: 0;
+      }
+      body,
+      .main-content,
+      .container,
+      .card,
+      .card-header,
+      .card-body,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      label,
+      th,
+      td,
+      p,
+      a,
+      .form-label {
+        color: #070707ff !important;
+        text-shadow: 0 1px 4px rgba(248, 81, 55, 0.66);
+      }
+      .table thead,
+      .card-header {
+        background-color: rgba(13, 110, 253, 0.85) !important;
+        color: #fff !important;
+      }
+      input,
+      select,
+      textarea {
+        background: rgba(255, 255, 255, 0.85) !important;
+        color: #222 !important;
+      }
+      .card,
+      .table {
+        background: rgba(255, 255, 255, 0.85) !important;
+        color: #222 !important;
+        border-radius: 10px;
+      }
+      th,
+      td {
+        color: #222 !important;
+        text-shadow: none !important;
+      }
+    </style>
+  </head>
+  <body class="dashboard-bg">
+    <div class="bg-overlay"></div>
+    {% include 'header.html' %}
+    <div class="container mt-4 main-content">
+      <h2>Dashboard</h2>
+      <div class="row mt-4">
+        <div class="col-md-3">
+          <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Total Devices</h5>
+              <p class="card-text display-6">{{ total_devices }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+              <h5 class="card-title">In Use</h5>
+              <p class="card-text display-6">{{ in_use }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Available</h5>
+              <p class="card-text display-6">{{ available }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Under Repair</h5>
+              <p class="card-text display-6">{{ under_repair }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

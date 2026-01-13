@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance - Computer Lab Inventory</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body.maintenance-bg {
+            background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            position: relative;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.3);
+            z-index: 0;
+        }
+        .main-content, nav, .container {
+            position: relative;
+            z-index: 1;
+        }
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .container {
+            background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        h2 {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #2c3e50 !important;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            padding: 1rem;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(45deg, #5a6fd8, #6a4190);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 768px) {
+            .btn-primary {
+                margin-top: 1rem;
+            }
+        }
+        
+        /* Enhanced form styling */
+        .form-control, .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.9) !important;
+            color: #2c3e50 !important;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            transform: translateY(-1px);
+        }
+        .form-control:hover, .form-select:hover {
+            border-color: #5a6fd8;
+            transform: translateY(-1px);
+        }
+        
+        /* Work type section styling */
+        .work-type-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        .work-type-section h5 {
+            color: #2c3e50 !important;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        .work-type-section h6 {
+            color: #667eea !important;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .form-check-label {
+            color: #2c3e50 !important;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .form-check-label:hover {
+            color: #667eea !important;
+        }
+        .form-check-input {
+            width: 1.2em;
+            height: 1.2em;
+            margin-top: 0.2em;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .form-check-input:checked {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+        .form-check-input:focus {
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        /* Table enhancements */
+        .table {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: none;
+        }
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+        .table tbody tr:hover {
+            background: rgba(102, 126, 234, 0.05) !important;
+            transform: scale(1.01);
+        }
+        .table td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-color: rgba(102, 126, 234, 0.1);
+        }
+        
+        /* Badge styling */
+        .badge {
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        .badge:hover {
+            transform: scale(1.05);
+        }
+        .bg-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2) !important;
+        }
+        .bg-danger {
+            background: linear-gradient(45deg, #e74c3c, #c0392b) !important;
+        }
+        .bg-warning {
+            background: linear-gradient(45deg, #f39c12, #e67e22) !important;
+        }
+        .bg-info {
+            background: linear-gradient(45deg, #3498db, #2980b9) !important;
+        }
+        .bg-secondary {
+            background: linear-gradient(45deg, #95a5a6, #7f8c8d) !important;
+        }
+        
+        /* Card styling */
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.95) !important;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea, #764ba2) !important;
+            color: #fff !important;
+            border: none;
+            padding: 1.2rem 1.5rem;
+            font-weight: 600;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        /* Button styling */
+        .btn {
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-success {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+        .btn-info {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+        .btn-warning {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+        .btn-secondary {
+            background: linear-gradient(45deg, #95a5a6, #7f8c8d);
+            box-shadow: 0 4px 15px rgba(149, 165, 166, 0.4);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Textarea styling */
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            .work-type-section {
+                padding: 1rem;
+            }
+            .work-type-section .row > div {
+                margin-bottom: 1rem;
+            }
+        }
+        
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .container {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #5a6fd8, #6a4190);
+        }
+        
+        /* Focus states for accessibility */
+        .form-control:focus, .form-select:focus, .btn:focus {
+            outline: none;
+        }
+        
+        /* Loading animation for buttons */
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        /* Enhanced table responsiveness */
+        .table-responsive {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="maintenance-bg">
+    {% include 'header.html' %}
+    <div class="bg-overlay"></div>
+    <div class="container mt-5 main-content">
+
+        <!-- Maintenance Form -->
+        <form method="POST" class="mb-4">
+            <input type="hidden" id="edit_id" name="edit_id" value="{{ edit_record.id if edit_record else '' }}">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label for="device_id" class="form-label">Device</label>
+                    <select class="form-control" id="device_id" name="device_id" required>
+                        <option value="">Select Device</option>
+                        {% for device in devices %}
+                        <option value="{{ device.id }}" {% if edit_record and device.id|string == edit_record.device_id|string %}selected{% endif %}>
+                            {{ device.name }} ({{ device.type }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="service_date" class="form-label">Service Date</label>
+                    <input type="date" class="form-control" id="service_date" name="service_date" 
+                           value="{{ edit_record.service_date if edit_record else '' }}" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="cost" class="form-label">Cost (₹)</label>
+                    <input type="number" step="0.01" class="form-control" id="cost" name="cost" 
+                           value="{{ edit_record.cost if edit_record else '' }}" placeholder="500" required>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary">
+                        {% if edit_record %}
+                            <i class="fas fa-save me-2"></i>Update Record
+                        {% else %}
+                            <i class="fas fa-plus me-2"></i>Add Maintenance Record
+                        {% endif %}
+                    </button>
+                    {% if edit_record %}
+                    <a href="{{ url_for('maintenance') }}" class="btn btn-secondary ms-2">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Work Type Selection -->
+            <div class="work-type-section mt-3">
+                <h5>Select Work Type:</h5>
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Hardware Maintenance</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="RAM Removal" id="ram_removal"
+                                   {% if edit_record and 'RAM Removal' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="ram_removal">
+                                RAM Removal/Replacement
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Hard Disk Replacement" id="hdd_replacement"
+                                   {% if edit_record and 'Hard Disk Replacement' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="hdd_replacement">
+                                Hard Disk Replacement
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Power Supply" id="psu_replacement"
+                                   {% if edit_record and 'Power Supply' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="psu_replacement">
+                                Power Supply Replacement
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Motherboard" id="motherboard"
+                                   {% if edit_record and 'Motherboard' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="motherboard">
+                                Motherboard Repair/Replacement
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Processor" id="processor"
+                                   {% if edit_record and 'Processor' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="processor">
+                                Processor Replacement
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Software & Network</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="OS Installation" id="os_install"
+                                   {% if edit_record and 'OS Installation' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="os_install">
+                                Operating System Installation
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Virus Removal" id="virus_removal"
+                                   {% if edit_record and 'Virus Removal' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="virus_removal">
+                                Virus/Malware Removal
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Network Setup" id="network_setup"
+                                   {% if edit_record and 'Network Setup' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="network_setup">
+                                Network Configuration
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Driver Update" id="driver_update"
+                                   {% if edit_record and 'Driver Update' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="driver_update">
+                                Driver Updates
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Software Installation" id="software_install"
+                                   {% if edit_record and 'Software Installation' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="software_install">
+                                Software Installation
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Physical Maintenance</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Cleaning" id="cleaning"
+                                   {% if edit_record and 'Cleaning' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="cleaning">
+                                Device Cleaning
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Cable Management" id="cable_mgmt"
+                                   {% if edit_record and 'Cable Management' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="cable_mgmt">
+                                Cable Management
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Cooling System" id="cooling"
+                                   {% if edit_record and 'Cooling System' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="cooling">
+                                Cooling System Maintenance
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Preventive Maintenance" id="preventive"
+                                   {% if edit_record and 'Preventive Maintenance' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="preventive">
+                                Preventive Maintenance
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="work_types[]" value="Other" id="other"
+                                   {% if edit_record and 'Other' in edit_record.work_types %}checked{% endif %}>
+                            <label class="form-check-label" for="other">
+                                Other Repairs
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Description -->
+            <div class="row mt-3">
+                <div class="col-12">
+                    <label for="details" class="form-label">Detailed Work Description</label>
+                    <textarea class="form-control" id="details" name="details" rows="4" 
+                              placeholder="Describe in detail what work was performed. For example: RAM was removed from Desktop Computer PC-001 due to malfunction. Replaced with new 8GB DDR4 RAM module. System tested and working properly." 
+                              required>{{ edit_record.details if edit_record else '' }}</textarea>
+                </div>
+            </div>
+
+            <!-- Technician Information -->
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <label for="technician" class="form-label">Technician Name</label>
+                    <input type="text" class="form-control" id="technician" name="technician" 
+                           value="{{ edit_record.technician if edit_record else '' }}" 
+                           placeholder="Enter technician name" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="priority" class="form-label">Priority Level</label>
+                    <select class="form-control" id="priority" name="priority" required>
+                        <option value="">Select Priority</option>
+                        <option value="Low" {% if edit_record and edit_record.priority == 'Low' %}selected{% endif %}>Low</option>
+                        <option value="Medium" {% if edit_record and edit_record.priority == 'Medium' %}selected{% endif %}>Medium</option>
+                        <option value="High" {% if edit_record and edit_record.priority == 'High' %}selected{% endif %}>High</option>
+                        <option value="Critical" {% if edit_record and edit_record.priority == 'Critical' %}selected{% endif %}>Critical</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+
+        <!-- Maintenance Records Table -->
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Device</th>
+                        <th scope="col">Service Date</th>
+                        <th scope="col">Work Types</th>
+                        <th scope="col">Details</th>
+                        <th scope="col">Technician</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Cost (₹)</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in maintenance_records %}
+                    <tr>
+                        <td>{{ record.id }}</td>
+                        <td>{{ record.device.name }}</td>
+                        <td>{{ record.service_date }}</td>
+                        <td>
+                            {% if record.work_types %}
+                                {% for work_type in record.work_types %}
+                                    <span class="badge bg-primary me-1">{{ work_type }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <span class="text-muted">Not specified</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ record.details }}</td>
+                        <td>{{ record.technician or 'Not specified' }}</td>
+                        <td>
+                            {% if record.priority %}
+                                <span class="badge bg-{% if record.priority == 'Critical' %}danger{% elif record.priority == 'High' %}warning{% elif record.priority == 'Medium' %}info{% else %}secondary{% endif %}">
+                                    {{ record.priority }}
+                                </span>
+                            {% else %}
+                                <span class="text-muted">Not specified</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ record.cost }}</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="{{ url_for('maintenance', edit_id=record.id) }}" 
+                                   class="btn btn-sm btn-outline-primary" title="Edit">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger" 
+                                        onclick="deleteMaintenance({{ record.id }})" title="Delete">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Quick Maintenance Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-success me-2 mb-2" onclick="setQuickAction('RAM Removal', 'RAM removed and replaced with new module')">
+                            RAM Work
+                        </button>
+                        <button class="btn btn-info me-2 mb-2" onclick="setQuickAction('Cleaning', 'Device cleaned and dust removed')">
+                            Cleaning
+                        </button>
+                        <button class="btn btn-warning me-2 mb-2" onclick="setQuickAction('Virus Removal', 'Virus scan and removal completed')">
+                            Virus Removal
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Maintenance Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Total Records:</strong> <span id="totalRecords">{{ maintenance_records|length }}</span></p>
+                        <p><strong>Total Cost:</strong> ₹<span id="totalCost">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+        });
+
+        // Main initialization function
+        function initializePage() {
+            setCurrentDate();
+            updateStatistics();
+        }
+
+        // Set current date for service date field
+        function setCurrentDate() {
+            const serviceDateField = document.getElementById('service_date');
+            if (serviceDateField && !serviceDateField.value) {
+                const today = new Date();
+                const dateString = today.toISOString().split('T')[0];
+                serviceDateField.value = dateString;
+            }
+        }
+
+        // Quick action buttons functionality
+        function setQuickAction(workType, description) {
+            // Clear all checkboxes first
+            const allCheckboxes = document.querySelectorAll('input[name="work_types[]"]');
+            allCheckboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Check the specific work type
+            const targetCheckbox = document.querySelector(`input[value="${workType}"]`);
+            if (targetCheckbox) {
+                targetCheckbox.checked = true;
+            }
+            
+            // Set description text
+            const detailsField = document.getElementById('details');
+            if (detailsField) {
+                detailsField.value = description;
+            }
+            
+            // Focus on device selection
+            const deviceField = document.getElementById('device_id');
+            if (deviceField) {
+                deviceField.focus();
+            }
+        }
+
+        // Form validation
+        function setupFormValidation() {
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    const checkedWorkTypes = document.querySelectorAll('input[name="work_types[]"]:checked');
+                    if (checkedWorkTypes.length === 0) {
+                        event.preventDefault();
+                        alert('Please select at least one work type.');
+                        return false;
+                    }
+                });
+            }
+        }
+
+        // Calculate and update statistics
+        function updateStatistics() {
+            try {
+                // Get total cost from visible records
+                const costCells = document.querySelectorAll('tbody tr td:nth-child(8)');
+                let totalCost = 0;
+                
+                costCells.forEach(cell => {
+                    const costValue = parseFloat(cell.textContent) || 0;
+                    totalCost += costValue;
+                });
+                
+                // Update total cost display
+                const totalCostElement = document.getElementById('totalCost');
+                if (totalCostElement) {
+                    totalCostElement.textContent = totalCost.toFixed(2);
+                }
+            } catch (error) {
+                console.log('Statistics update error:', error);
+                const totalCostElement = document.getElementById('totalCost');
+                if (totalCostElement) {
+                    totalCostElement.textContent = '0.00';
+                }
+            }
+        }
+
+        // Delete maintenance record
+        function deleteMaintenance(maintenanceId) {
+            const confirmMessage = 'Are you sure you want to delete this maintenance record? This action cannot be undone.';
+            
+            if (confirm(confirmMessage)) {
+                try {
+                    // Create delete form
+                    const deleteForm = document.createElement('form');
+                    deleteForm.method = 'POST';
+                    deleteForm.action = `/maintenance/delete/${maintenanceId}`;
+                    
+                    // Submit form
+                    document.body.appendChild(deleteForm);
+                    deleteForm.submit();
+                } catch (error) {
+                    console.log('Error deleting maintenance record:', error);
+                    alert('Error deleting record. Please try again.');
+                }
+            }
+        }
+
+        // Setup form validation when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setupFormValidation();
+        });
+    </script>
+</body>
+</html>
